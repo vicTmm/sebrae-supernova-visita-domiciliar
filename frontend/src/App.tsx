@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { ArrowLeft, ArrowRight, Check, Plus } from 'lucide-react'
 import GlassIcon from './components/GlassIcon'
@@ -58,10 +58,17 @@ export default function App() {
     setEntered(active)
     window.scrollTo(0, 0)
   }
-  return <ProfileProvider>{entered ? <VisitWorkspace dark={dark} toggleTheme={toggleTheme} onExit={() => changeSession(false)}/> : <DoctorAccess onEnter={() => changeSession(true)}/>}</ProfileProvider>
+  const themeLabel = dark ? 'Usar modo claro' : 'Usar modo escuro'
+  const themeButton = <button type="button" className="utility-button" onClick={toggleTheme} aria-label={themeLabel}>
+    <GlassIcon name={dark ? 'sol' : 'lua'} size={19}/>
+  </button>
+  return <ProfileProvider>{entered
+    ? <VisitWorkspace themeButton={themeButton} onExit={() => changeSession(false)}/>
+    : <DoctorAccess themeButton={themeButton} onEnter={() => changeSession(true)}/>}
+  </ProfileProvider>
 }
 
-function VisitWorkspace({ onExit, dark, toggleTheme }: { onExit: () => void; dark: boolean; toggleTheme: () => void }) {
+function VisitWorkspace({ onExit, themeButton }: { onExit: () => void; themeButton: ReactNode }) {
   const advisor = useRef<HTMLDialogElement>(null)
   const { profile } = useProfile()
   const crm = readRegistration(profile?.registration)
@@ -254,7 +261,7 @@ function VisitWorkspace({ onExit, dark, toggleTheme }: { onExit: () => void; dar
           updateAvailable={needRefresh}
           getRegistration={() => swRegistration.current ?? navigator.serviceWorker?.getRegistration()}
           onUpdate={() => void updateServiceWorker(true)}
-        />} dark={dark} toggleTheme={toggleTheme} online={online} localOnly={!syncConfigured}
+        />} themeButton={themeButton} online={online} localOnly={!syncConfigured}
         pending={pending} conflicts={rows.filter(row => row.conflict).length} ready={ready} storageError={storageError}
         hasDraft={hasDraft} canExit={!audioBusy && (!hasDraft || draftSaved)} onExit={onExit}
         onHistory={() => openTab('history')} onHome={() => openTab('home')}

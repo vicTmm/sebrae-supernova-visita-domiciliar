@@ -1,7 +1,7 @@
 import ProfilePhoto from './ProfilePhoto'
 import GlassIcon from './GlassIcon'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { LogOut, X } from 'lucide-react'
+import { ChevronDown, LogOut, X } from 'lucide-react'
 import { formatRegistration, readRegistration, registrationStates, validRegistrationNumber } from '../types/medicalRegistration'
 import './profile-settings.css'
 
@@ -71,25 +71,29 @@ export function ProfileForm({ onDone, onCancel }: { onDone: () => void; onCancel
     catch { setError('Não foi possível salvar neste navegador. Verifique o armazenamento e tente novamente.') }
   }}>
     <ProfilePhoto name={name} photo={photo} onChange={setPhoto}/>
-    <fieldset><legend><GlassIcon name="credencial" size={18}/>Dados profissionais</legend>
+    <fieldset><legend><GlassIcon name="credencial" size={18}/>Dados</legend>
       <div className="profile-fields">
-        <label>Nome profissional<input ref={nameInput} required aria-invalid={nameError || undefined} aria-describedby={nameError ? 'profile-name-error' : undefined} autoComplete="name" autoCapitalize="words" onBlur={() => setName(formatProfessionalName(name))} maxLength={80} value={name} onChange={e => { setName(e.target.value); setNameError(false) }}/></label>
-        {nameError && <small role="alert" id="profile-name-error">Informe seu nome profissional.</small>}
+        <label>Nome completo<input ref={nameInput} required aria-invalid={nameError || undefined} aria-describedby={nameError ? 'profile-name-error' : undefined} autoComplete="name" autoCapitalize="words" onBlur={() => setName(formatProfessionalName(name))} maxLength={80} value={name} onChange={e => { setName(e.target.value); setNameError(false) }}/></label>
+        {nameError && <small role="alert" id="profile-name-error">Informe seu nome completo.</small>}
         <label>Número do CRM<input ref={numberInput} autoCapitalize="characters" spellCheck={false}
           placeholder="Ex.: 123456" value={crm.number}
           onChange={event => setCrm({ ...crm, number: event.target.value.toUpperCase() })}/></label>
-        <label>UF do CRM<select ref={stateInput} value={crm.state}
-          onChange={event => setCrm({ ...crm, state: event.target.value })}>
-          <option value="">Selecione a UF</option>
-          {registrationStates.map(state => <option key={state}>{state}</option>)}
-        </select></label>
+        <label>UF do CRM
+          <span className="profile-uf-select">
+            <select ref={stateInput} value={crm.state}
+              onChange={event => setCrm({ ...crm, state: event.target.value })}>
+              <option value="">Selecione a UF</option>
+              {registrationStates.map(state => <option key={state}>{state}</option>)}
+            </select>
+            <ChevronDown size={16} aria-hidden="true"/>
+          </span>
+        </label>
       </div>
-      <p className="small-note">Vínculo com unidade ou equipe e especialidade ficam no VitaCare; não são pedidos novamente aqui.</p>
     </fieldset>
-    <fieldset><legend><GlassIcon name="telefone" size={18}/>Contato profissional</legend>
+    <fieldset><legend><GlassIcon name="telefone" size={18}/>Contato</legend>
       <div className="profile-fields">
-        <label>Celular (obrigatório)<input required type="tel" pattern={String.raw`(?=(?:\D*\d){10,15}\D*$)[0-9\s\+\(\)\-]+`} title="Informe um celular com DDD ou código do país." placeholder="(11) 99999-9999" autoComplete="tel" maxLength={30} value={phone} onChange={e => setPhone(e.target.value)}/></label>
-        <label>E-mail (obrigatório)<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)}/></label>
+        <label>Celular *<input required type="tel" pattern={String.raw`(?=(?:\D*\d){10,15}\D*$)[0-9\s\+\(\)\-]+`} title="Informe um celular com DDD ou código do país." placeholder="(11) 99999-9999" autoComplete="tel" maxLength={30} value={phone} onChange={e => setPhone(e.target.value)}/></label>
+        <label>E-mail *<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)}/></label>
       </div>
     </fieldset>
     {error && <p role="alert">{error}</p>}

@@ -25,7 +25,10 @@ dialog.settings-dialog { width: min(740px,calc(100vw - 24px)); padding: 0; }
 .profile-settings legend img { margin-right: 6px; }
 .profile-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 18px; }
 .profile-fields label { margin: 0; }
-.profile-fields input { display: block; width: 100%; margin: 4px 0 0; }
+.profile-fields :is(input,select) { display: block; width: 100%; margin: 4px 0 0; }
+.profile-uf-select { position: relative; display: block; margin-top: 4px; }
+.profile-fields .profile-uf-select select { appearance: none; margin: 0; padding-inline-end: 40px; }
+.profile-uf-select svg { position: absolute; inset-inline-end: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--vl-text); }
 .exit-confirmation p { margin: 8px 0 18px; }
 .exit-confirmation .confirm-signout { padding: 8px 16px; background: var(--vl-danger); color: var(--vl-surface); font-weight: 650; border-radius: 8px; }
 @media(max-width: 600px) {

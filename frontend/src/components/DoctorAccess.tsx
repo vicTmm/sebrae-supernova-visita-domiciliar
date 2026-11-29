@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ClipboardList, FileCheck2, Stethoscope } from 'lucide-react'
 import { ProfileForm, useProfile } from './ProfessionalProfile'
 import './doctor-access.css'
@@ -9,7 +9,7 @@ const guide = [
 ]
 const guideKey = 'visitario.guia-medico-concluido'
 
-export default function DoctorAccess({ onEnter }: { onEnter: () => void }) {
+export default function DoctorAccess({ onEnter, themeButton }: { onEnter: () => void; themeButton: ReactNode }) {
   const { profile } = useProfile()
   const [registering, setRegistering] = useState(false)
   const [step, setStep] = useState(0)
@@ -32,7 +32,7 @@ export default function DoctorAccess({ onEnter }: { onEnter: () => void }) {
   return <main className="doctor-access">
     <header className="access-header">
       <div className="brand">Visitário<img className="brand-emblem" src="/brand/visitario/conexao-marca.webp" alt="" width="64" height="48"/></div>
-      <span>Área médica</span>
+      <div className="access-header-actions"><span>Área médica</span>{themeButton}</div>
     </header>
     {registering ? <section className="access-settings"><h1>Configurar perfil profissional</h1><ProfileForm onDone={onEnter} onCancel={() => setRegistering(false)}/></section> : <div className="access-layout">
       <aside className="access-art">

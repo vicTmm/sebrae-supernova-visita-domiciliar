@@ -7,8 +7,7 @@ import { ArrowRight, CalendarDays, ExternalLink, X } from 'lucide-react'
 type Props = {
   advisor: RefObject<HTMLDialogElement | null>
   releaseNotes: ReactNode
-  dark: boolean
-  toggleTheme: () => void
+  themeButton: ReactNode
   online: boolean
   localOnly: boolean
   pending: number
@@ -29,7 +28,6 @@ export default function WorkspaceTools(props: Props) {
   const feedback = useRef<HTMLDialogElement>(null)
   const { advisor } = props
   const [labelsDismissed, setLabelsDismissed] = useState(false)
-  const themeLabel = props.dark ? 'Usar modo claro' : 'Usar modo escuro'
   return <>
     <div className="desk-tools" data-labels-dismissed={labelsDismissed || undefined}
       onPointerOver={() => setLabelsDismissed(false)} onFocus={() => setLabelsDismissed(false)}
@@ -42,7 +40,7 @@ export default function WorkspaceTools(props: Props) {
 
         <button className="utility-button" onClick={() => feedback.current?.showModal()} aria-label="Feedback"><GlassIcon name="feedback" size={23}/></button>
         <button className="utility-button mobile-advisor" aria-haspopup="dialog" onClick={() => advisor.current?.showModal()} aria-label="Central de orientações"><GlassIcon name="central" size={23}/></button>
-        <button className="utility-button" onClick={props.toggleTheme} aria-label={themeLabel}><GlassIcon name={props.dark ? 'sol' : 'lua'} size={19}/></button>
+        {props.themeButton}
         <button className="workspace-signature" onClick={props.onHome} aria-label="Visitário · Início">Visitário<img src="/brand/visitario/conexao-marca.webp" alt=""/></button>
       </div>
     </div>
