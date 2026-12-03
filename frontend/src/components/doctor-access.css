@@ -1,35 +1,65 @@
 main.doctor-access { width: 100%; max-width: none; margin: 0; padding: 0 clamp(20px,5vw,90px); background: #fff; min-height: 100svh; display: flex; flex-direction: column; }
 .access-header,.access-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.access-header { min-height: 84px; border-bottom: 1px solid var(--vl-border); }
+.access-header { min-height: clamp(56px,10svh,84px); border-bottom: 1px solid var(--vl-border); }
 .access-header .brand { display: flex; align-items: center; gap: 8px; }
 .access-header-actions { display: flex; align-items: center; gap: 8px; }
 .access-header-actions,.access-footer { color: var(--vl-muted); font-size: 13px; }
-.access-layout { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px,7vw,100px); width: 100%; max-width: 1240px; margin: auto; padding: 32px 0; }
-.access-art { background: #e6efdf; border-radius: 16px; min-height: clamp(430px,65vh,670px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-.access-art > div { padding: clamp(28px,4vw,64px) clamp(28px,4vw,64px) 0; }
+.access-layout { flex: 1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: clamp(20px,6vw,100px); width: 100%; max-width: 1240px; margin: auto; padding-block: clamp(10px,3svh,32px); }
+.access-art { background: #e6efdf; border-radius: 16px; min-height: min(65svh,670px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.access-art > div { padding: clamp(16px,5svh,64px) clamp(16px,4vw,64px) 0; }
 .access-art p { color: var(--vl-brand); font-weight: 600; margin: 0 0 14px; }
-.access-art h2 { font-size: clamp(38px,4.6vw,72px); line-height: 1.04; max-width: 9em; color: #193f33; margin: 0; }
-.access-art img { width: 100%; height: auto; object-fit: contain; }
+.access-art h2 { font-size: clamp(28px,min(4.6vw,8svh),72px); line-height: 1.04; max-width: 9em; color: #193f33; margin: 0; }
+.access-art img { display: block; width: 100%; height: auto; max-height: min(44svh,405px); object-fit: contain; object-position: bottom; }
 .access-content { max-width: 410px; width: 100%; justify-self: center; }
-.access-content h1 { font-size: clamp(32px,3.5vw,50px); line-height: 1.08; margin: 0 0 16px; }
+.access-content h1 { font-size: clamp(28px,min(3.5vw,8svh),50px); line-height: 1.08; margin: 0 0 clamp(8px,2svh,16px); }
 .access-content > p { margin: 0; line-height: 1.6; }
-.access-profile { margin: 30px 0 18px; display: flex; align-items: center; gap: 16px; padding: 17px; border: 1px solid var(--vl-border); border-radius: 10px; }
+.access-profile { margin: clamp(10px,3.5svh,30px) 0 clamp(8px,2svh,18px); display: flex; align-items: center; gap: 12px; padding: clamp(10px,2svh,17px); border: 1px solid var(--vl-border); border-radius: 10px; overflow-wrap: anywhere; }
 .access-profile svg { color: var(--vl-brand); flex-shrink: 0; }
 .access-profile small { display: block; color: var(--vl-muted); margin-top: 2px; }
 button.access-enter { width: 100%; display: flex; justify-content: space-between; padding-inline: 20px; }
 .access-progress,.access-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.access-progress { margin-bottom: 28px; gap: 9px; color: var(--vl-muted); font-size: 13px; }
+.access-progress { margin-bottom: clamp(8px,3svh,28px); gap: 6px; color: var(--vl-muted); font-size: 13px; }
 .access-progress progress { width: 100%; height: 5px; accent-color: var(--vl-brand); }
 .access-nav { margin-top: 8px; }
 .access-footer { padding: 18px 0; border-top: 1px solid var(--vl-border); }
-@media(max-width: 700px) {
-  .access-header { min-height: 64px; }
-  .access-layout { grid-template-columns: 1fr; align-content: center; gap: 28px; padding: 22px 0 32px; }
+@media (max-width: 700px) and (min-height: 500px), (max-width: 559px) {
+  .access-header { min-height: clamp(56px,10svh,64px); }
+  .access-layout { grid-template-columns: minmax(0,1fr); align-content: center; gap: clamp(12px,3svh,28px); max-width: 510px; }
   .access-art { min-height: 0; align-items: center; flex-direction: row; }
-  .access-art > div { padding: 20px 0 20px 20px; }
+  .access-art > div { padding: clamp(10px,2.5svh,20px) 0 clamp(10px,2.5svh,20px) clamp(12px,4vw,20px); }
   .access-art p { font-size: 12px; margin-bottom: 6px; }
   .access-art h2 { font-size: clamp(23px,5vw,32px); }
-  .access-art img { width: 42%; }
+  .access-art img { align-self: end; width: 42%; max-height: min(23svh,165px); }
   .access-content { max-width: none; }
   .access-footer { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
+@media (max-height: 600px) {
+  .access-content > p { line-height: 1.45; }
+  .access-nav { margin-top: 0; }
+}
+@media (max-height: 450px) {
+  .access-layout { column-gap: 20px; }
+  .access-art img { max-height: 36svh; }
+}
+@media (max-width: 700px) and (max-height: 660px), (max-height: 450px) {
+  .access-layout:has(.access-progress) { grid-template-columns: minmax(0,1fr); align-content: center; }
+  .access-layout:has(.access-progress) .access-art { display: none; }
+}
+@media (min-width: 560px) and (max-height: 450px) {
+  .access-content:has(.access-nav) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    column-gap: 20px;
+    max-width: 600px;
+  }
+  .access-content:has(.access-nav) > :not(.access-enter,.access-nav) { grid-column: 1 / -1; }
+  .access-nav { gap: 16px; }
+}
+@media (max-width: 559px) and (max-height: 500px) {
+  .access-art { display: none; }
+}
+@media (max-width: 360px) {
+  .access-header .brand { font-size: 23px; gap: 4px; }
+  .access-header-actions { gap: 4px; }
 }
